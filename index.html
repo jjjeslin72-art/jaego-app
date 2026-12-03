@@ -649,6 +649,7 @@ Object.assign(T.ko,{
  aiTitle:'사진 AI 읽기 안내',aiBody:'영수증 사진은 글자를 읽기 위해 구글 AI(Gemini)로 보내져요. 손님 이름·전화번호·주소처럼 남의 개인정보가 찍힌 부분은 가리고 찍어 주세요.',aiYes:'알겠어요, 읽기',aiNo:'취소',
  lgBtn:'오픈소스·개인정보·계정 삭제',lgTitle:'오픈소스·개인정보',lgHint:'이 앱은 아래 무료 공개 프로그램을 써요. 고마운 마음으로 이름을 적어 둬요.',lgIcons:'아이콘 일부 모양',lgFull:'라이선스 전문은 각 프로젝트 홈페이지에서 볼 수 있어요.',lgPrivacy:'개인정보처리방침 보기',
  delTitle:'계정과 자료 삭제',delHint:'내 상품·입력 기록·설정·직원 목록과 로그인 계정을 모두 지워요. 되돌릴 수 없어요.',delBtn:'내 계정과 자료 모두 삭제',delSure:'정말 지울까요? 한 번 더 누르세요',delBusy:'지우는 중…',delDone:'모두 지웠어요',delErr:'지우지 못했어요. 다시 로그인한 뒤 해 주세요.',
+ wpTitle:'입력한 자료 모두 지우기',wpHint:n=>`상품 ${n}개와 입고·판매 입력 기록을 전부 지워요. 설정·직원·로그인 계정은 그대로 남아요. 되돌릴 수 없으니 필요하면 먼저 엑셀로 받아 두세요.`,wpXls:'먼저 엑셀로 받아 두기',wpBtn:'입력한 자료 모두 지우기',wpSure:'정말 다 지울까요? 한 번 더 누르세요',wpBusy:'지우는 중…',wpDone:'입력한 자료를 모두 지웠어요',wpErr:'지우지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.',
  camErr:'카메라를 열지 못했어요. 닫고 "사진 고르기"로 찍어 주세요.',
  fcQty:u=>`사우드로 보낼 수량 (${u})`,fcPrice:'사우드 가격 (R$, 1장)',fcSaleSave:'사우드 수량·가격 저장',fcSaleDone:(n,u)=>`사우드로 ${n}${u} 보냈어요`,fcAdvice:(n,u,p)=>`사우드로 ${n}${u} 내놓았어요${p?` · 1장 ${p}`:''}. 위 초록 버튼으로 손님 단체방에 보내세요.`,
  fcTitle:'분류 직접 정하기',fcHint:'날짜와 상관없이 바로 사우드나 소매 처리로 옮길 수 있어요.',fcNow:c=>`지금 직접 정한 분류: ${c}`,fcSale:'사우드로 보내기',fcRetail:'소매 처리로 보내기',fcAuto:'자동 분류로 돌리기',fcDone:c=>`${c} 칸으로 옮겼어요`,fcAutoDone:'자동 분류로 돌렸어요',
@@ -680,6 +681,7 @@ Object.assign(T.pt,{
  aiTitle:'Leitura de foto por IA',aiBody:'A foto da nota é enviada à IA do Google (Gemini) para ler o texto. Cubra nomes, telefones e endereços de clientes antes de fotografar.',aiYes:'Entendi, ler',aiNo:'Cancelar',
  lgBtn:'Código aberto, privacidade e excluir conta',lgTitle:'Código aberto e privacidade',lgHint:'Este app usa os programas livres abaixo. Agradecemos aos autores.',lgIcons:'alguns ícones',lgFull:'O texto completo das licenças está no site de cada projeto.',lgPrivacy:'Ver política de privacidade',
  delTitle:'Excluir conta e dados',delHint:'Apaga seus produtos, lançamentos, configurações, equipe e sua conta de login. Não dá para desfazer.',delBtn:'Excluir minha conta e dados',delSure:'Tem certeza? Toque de novo',delBusy:'Apagando…',delDone:'Tudo apagado',delErr:'Não foi possível apagar. Entre de novo e tente outra vez.',
+ wpTitle:'Apagar tudo o que foi lançado',wpHint:n=>`Apaga os ${n} produtos e todo o histórico de entradas e vendas. Configurações, equipe e conta continuam. Não dá para desfazer: se precisar, baixe o Excel antes.`,wpXls:'Baixar o Excel antes',wpBtn:'Apagar todos os dados lançados',wpSure:'Tem certeza? Toque de novo para apagar',wpBusy:'Apagando…',wpDone:'Todos os dados lançados foram apagados',wpErr:'Não foi possível apagar. Confira a internet e tente de novo.',
  camErr:'Não abriu a câmera. Feche e use "Escolher foto".',
  fcQty:u=>`Quantidade para o saldão (${u})`,fcPrice:'Preço no saldão (R$, cada)',fcSaleSave:'Salvar quantidade e preço',fcSaleDone:(n,u)=>`${n} ${u} no saldão`,fcAdvice:(n,u,p)=>`${n} ${u} no saldão${p?` · ${p} cada`:''}. Envie ao grupo pelo botão verde.`,
  fcTitle:'Escolher a situação',fcHint:'Mande já para o saldão ou varejo, sem esperar os dias.',fcNow:c=>`Situação escolhida à mão: "${c}".`,fcSale:'Mandar para o saldão',fcRetail:'Mandar para o varejo',fcAuto:'Voltar ao automático',fcDone:c=>`Movido para ${c}`,fcAutoDone:'Voltou ao automático',
@@ -1062,8 +1064,11 @@ function rulesForm(){const L=t();
   <div class="two"><div class="field"><label for="r-retail">${L.rRetail}</label><input id="r-retail" type="number" value="${rules.retailMax}"></div>
   <div class="field"><label for="r-days">${L.rDays}</label><input id="r-days" type="number" value="${rules.minDays}"></div></div>
   <div class="field"><label for="r-off">${L.rOff}</label><input id="r-off" type="number" value="${rules.saleOff}"></div>
-  <button class="btn full" type="button" id="r-save">${L.rSave}</button><button class="btn soft full" type="button" id="r-reset">${L.rReset}</button><button class="btn soft full" type="button" id="r-legal">${L.lgBtn}</button>`);
+  <button class="btn full" type="button" id="r-save">${L.rSave}</button><button class="btn soft full" type="button" id="r-reset">${L.rReset}</button><button class="btn soft full" type="button" id="r-legal">${L.lgBtn}</button>
+  ${window.App&&App.wipeData&&!isStaff()?`<h3 class="sh">${L.wpTitle}</h3><p class="hint">${L.wpHint(items.length)}</p><button class="btn soft full" type="button" data-tool="xls">${L.wpXls}</button><button class="btn danger full" type="button" id="r-wipe">${L.wpBtn}</button>`:''}`);
   $('#r-legal').onclick=legalForm;
+  {const b=$('#r-wipe');if(b)b.onclick=async()=>{if(!b.dataset.armed){b.dataset.armed='1';b.textContent=L.wpSure;setTimeout(()=>{if(b.isConnected&&!b.disabled){delete b.dataset.armed;b.textContent=L.wpBtn}},6000);return}
+    b.disabled=true;b.textContent=L.wpBusy;try{await App.wipeData();items=[];moves=[];debts=[];closeSheet();render();toast(L.wpDone)}catch(e){console.warn('wipe',e);b.disabled=false;delete b.dataset.armed;b.textContent=L.wpBtn;toast(L.wpErr)}}}
   $('#r-biz').onchange=e=>{const b=BIZ[e.target.value];$('#r-unit').placeholder=b.unit[0];$('#r-unitpt').placeholder=b.unit[1];$('#r-kinds').placeholder=b.kinds.map(x=>lang==='pt'?x[2]:x[1]).join(', ')};
   $('#r-save').onclick=async()=>{const n=(id,d)=>{const x=+$(id).value;return Number.isFinite(x)&&x>=0?x:d};
     const szRaw=$('#r-sizes').value.trim(),noSizes=/^(없음|nenhum|-|0)$/i.test(szRaw),sizes=noSizes?[]:szRaw.split(/[,\n/]/).map(x=>x.trim().toUpperCase()).filter(Boolean).slice(0,20);
@@ -1697,7 +1702,7 @@ render();
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, deleteUser, reauthenticateWithPopup } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, getDoc, getDocs, setDoc, updateDoc, serverTimestamp, deleteDoc, onSnapshot, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, getDoc, getDocs, setDoc, updateDoc, serverTimestamp, deleteDoc, onSnapshot, query, orderBy, limit, writeBatch } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-ai.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app-check.js";
 
@@ -1751,6 +1756,10 @@ function localDb() {
 }
 if (!valid(cfg) && ls.get('localMode') === '1') {
   localMode = true; App.attach(localDb()); App.setState('ok');
+  // wipe products and entry history on this phone (settings stay)
+  App.wipeData = async () => { let st = {}; try { st = JSON.parse(ls.get('jaego-local') || '{}'); } catch (e) {}
+    for (const k of Object.keys(st)) if (/^(styles|moves|debts)\//.test(k)) delete st[k];
+    ls.set('jaego-local', JSON.stringify(st)); App.attach(localDb()); };
 } else if (!valid(cfg)) {
   loginBox.hidden = false; $('#loginBtn').hidden = true; $('#setup').hidden = false; App.render();
   $('#suSave').onclick = () => { const o = parseCfg($('#cfgText').value); const k = $('#cfgKey').value.trim(); if (k) o.appCheckSiteKey = k;
@@ -1830,6 +1839,18 @@ if (!valid(cfg) && ls.get('localMode') === '1') {
     try { localStorage.removeItem('staffMode-' + u.uid); } catch (_) {}
     await deleteUser(auth.currentUser || u).catch(async () => { await signOut(auth); });
   };
+  // wipe everything entered (products, entry/sale history) but keep settings, team and the account
+  let dataUid = null;
+  App.wipeData = async () => {
+    if (!dataUid || !user || dataUid !== user.uid) throw new Error('owner only');
+    if (!navigator.onLine) throw new Error('offline');
+    for (const c of ['styles', 'moves', 'debts']) {
+      const snap = await getDocs(collection(fs, `users/${dataUid}/${c}`));
+      for (let i = 0; i < snap.docs.length; i += 400) {
+        const bt = writeBatch(fs); snap.docs.slice(i, i + 400).forEach(d => bt.delete(d.ref)); await bt.commit();
+      }
+    }
+  };
   App.team = {
     add: async e => { await setDoc(doc(fs, `staffOf/${e}`), { owner: user.uid, ownerName: user.displayName || user.email || '', at: new Date().toISOString() });
       await setDoc(doc(fs, `users/${user.uid}/team/${e}`), { email: e, at: new Date().toISOString() }); },
@@ -1871,6 +1892,7 @@ if (!valid(cfg) && ls.get('localMode') === '1') {
       if (mode) ls.set(key, JSON.stringify(mode)); else ls.del(key);
     } catch (e) { try { mode = JSON.parse(ls.get(key) || 'null'); } catch (_) {} }
     if (user !== u) return;
+    dataUid = mode ? null : u.uid;
     App.attach(makeDb(mode ? mode.owner : u.uid), mode || { role: 'owner' }); App.setState(navigator.onLine ? 'wait' : 'off');
     watchPlan(u, mode);
   });
