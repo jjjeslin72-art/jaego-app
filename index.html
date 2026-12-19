@@ -285,6 +285,10 @@ h1{font-size:21px}h2{font-size:17px}.histd>summary{font-size:16px}
 .sum>*{display:flex;flex-direction:column;align-items:center;gap:1px;border-right:1px solid var(--line);text-align:center;padding:0 4px;white-space:nowrap}
 .sum>*:last-child{border-right:0}.sum b{font-size:16px;font-weight:700}
 .tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pbc{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--surface)}
+.pbimg{border:0;padding:0;background:none;flex:0 0 76px}.pbimg img{width:76px;height:96px;object-fit:cover;border-radius:8px;display:block}
+.hrow .btn{white-space:nowrap;flex:none}.hrow [data-pbmove]{margin-left:auto}
+.pbw{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.pbb{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .tool{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 2px 8px;min-width:0;word-break:keep-all;border-radius:14px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--sh);font-size:11.5px;font-weight:600;white-space:normal;text-align:center;line-height:1.2;color:var(--ink)}
 .tool .ti{position:relative;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--accent-soft);color:var(--accent)}
 .tool .ti svg{width:20px;height:20px}
@@ -666,7 +670,11 @@ Object.assign(T.ko,{
  rvDate:'날짜 (지난 영수증이면 날짜를 바꾸세요)',
  lnNewSale:'처음 보는 코드예요. 새 상품으로 등록하면서 판매도 같이 잡아요.',lnLeft:'지금 남은 재고 (모르면 비워두세요)',rvAutoIn:n=>`재고가 모자라서 ${n}${U()}만큼은 입고로 같이 잡아요.`,
  trendBtn:'📤 트렌드 레이더로 판매 순위 보내기',trendNone:'보낼 판매 기록이 아직 없어요',trendCopied:'복사했어요. 트렌드 레이더 앱의 공유로 붙여 넣어 주세요',
- tools:{debt:'외상 장부',scan:'QR 스캔',label:'QR 라벨',xls:'엑셀',team:'직원'},
+ tools:{debt:'외상 장부',scan:'QR 스캔',label:'QR 라벨',xls:'엑셀',team:'직원',photos:'영수증 사진'},
+ pbTitle:'영수증 사진함',pbLead:n=>`AI로 읽고 반영한 영수증 사진은 이 휴대폰에 ${n}일 동안 보관되고, 그다음 저절로 지워져요. 손님과 수량이 안 맞을 때 꺼내 보세요.`,pbEmpty:'아직 보관된 사진이 없어요. 입력하기에서 사진으로 읽고 반영하면 여기에 모여요.',
+ pbLeft:n=>n<=0?'오늘 지워져요':`${n}일 뒤 지워져요`,pbKept:'계속 보관 중',pbKeep:'계속 보관',pbUnkeep:'보관 해제',pbDel:'지우기',pbDelQ:'한 번 더 누르면 지워져요',pbPeriod:'보관 기간',pbDaysOpt:n=>`${n}일`,
+ pbGal:'갤러리에서 고른 사진은 갤러리에도 그대로 남아요. 갤러리를 깨끗하게 두려면 앱 안의 "사진 찍기"로 찍으세요.',pbLocal:'사진은 서버에 올라가지 않고 이 휴대폰에만 저장돼요. 다른 휴대폰에서는 보이지 않고, 앱 데이터를 지우면 같이 지워져요.',
+ pbTax:'노타 피스카우처럼 오래 보관해야 하는 서류는 "계속 보관"을 누르거나 따로 보관하세요.',pbErr:'사진을 보관하지 못했어요.',pbOff:'이 휴대폰에서는 사진을 보관할 수 없어요.',pbPeriodSaved:'보관 기간을 바꿨어요',pbOpen:'사진 보기',
  reSz:'사이즈별로 더 만들 수량',reOrder:n=>`재생산 주문서 보내기 (${n}개)`,reOrderHead:'재생산 주문',reTotal:'합계',
  dPay:'돈 받기',dNow:'바로 받음',dLater:'외상',dCust:'손님(거래처) 이름',dCustPh:'예: Loja Maria',dAmt:'외상 금액 (R$)',dDue:'받을 날',dPhone:'손님 왓츠앱 번호 (선택)',dNote:'메모 (선택)',
  dTitle:'외상 장부',dTotal:'받을 돈 전체',dOver:'날짜 지난 돈',dEmpty:'외상이 없어요. 판매를 입력할 때 "외상"을 고르면 여기에 모여요.',dAdd:'+ 외상 직접 적기',dRecv:'입금 받기',dRecvAmt:'받은 금액 (R$)',dRecvOk:'입금 처리했어요',
@@ -698,7 +706,11 @@ Object.assign(T.pt,{
  rvDate:'Data (se a nota for antiga, mude a data)',
  lnNewSale:'Código novo. Cadastra o produto e já lança a venda.',lnLeft:'Estoque que sobrou agora (opcional)',rvAutoIn:n=>`Faltou estoque: ${n} ${U()} entram como entrada junto.`,
  trendBtn:'📤 Enviar ranking de vendas ao Trend Radar',trendNone:'Ainda não há vendas para enviar',trendCopied:'Copiado. Cole no app Trend Radar',
- tools:{debt:'Fiado',scan:'Ler QR',label:'Etiquetas QR',xls:'Excel',team:'Equipe'},
+ tools:{debt:'Fiado',scan:'Ler QR',label:'Etiquetas QR',xls:'Excel',team:'Equipe',photos:'Fotos de notas'},
+ pbTitle:'Fotos das notas',pbLead:n=>`As fotos de notas lidas pela IA e lançadas ficam neste celular por ${n} dias e depois se apagam sozinhas. Use para conferir quando o cliente discordar da quantidade.`,pbEmpty:'Nenhuma foto guardada ainda. Leia uma nota por foto em Lançar e confirme: ela aparece aqui.',
+ pbLeft:n=>n<=0?'Apaga hoje':`Apaga em ${n} dia${n>1?'s':''}`,pbKept:'Guardada sem prazo',pbKeep:'Guardar sem prazo',pbUnkeep:'Voltar ao prazo',pbDel:'Apagar',pbDelQ:'Toque de novo para apagar',pbPeriod:'Guardar por',pbDaysOpt:n=>`${n} dias`,
+ pbGal:'Fotos escolhidas da galeria continuam na galeria. Para não encher a galeria, use "Tirar foto" dentro do app.',pbLocal:'As fotos não vão para o servidor: ficam só neste celular. Não aparecem em outro aparelho e somem se os dados do app forem apagados.',
+ pbTax:'Documentos que precisam ser guardados por anos, como a nota fiscal, marque "Guardar sem prazo" ou arquive à parte.',pbErr:'Não foi possível guardar a foto.',pbOff:'Este celular não permite guardar as fotos.',pbPeriodSaved:'Prazo alterado',pbOpen:'Ver fotos',
  reSz:'Quanto produzir por tamanho',reOrder:n=>`Enviar pedido de produção (${n})`,reOrderHead:'Pedido de produção',reTotal:'Total',
  dPay:'Pagamento',dNow:'Pago na hora',dLater:'Fiado',dCust:'Nome do cliente',dCustPh:'Ex.: Loja Maria',dAmt:'Valor fiado (R$)',dDue:'Vencimento',dPhone:'WhatsApp do cliente (opcional)',dNote:'Obs. (opcional)',
  dTitle:'Fiado',dTotal:'Total a receber',dOver:'Vencido',dEmpty:'Nada no fiado. Ao lançar uma venda, escolha "Fiado" e ela aparece aqui.',dAdd:'+ Anotar fiado',dRecv:'Receber pagamento',dRecvAmt:'Valor recebido (R$)',dRecvOk:'Pagamento registrado',
@@ -950,7 +962,7 @@ function render(){
    const tile=(k,label,cls,sub,ico)=>`<button type="button" class="tool ${cls||''}" data-tool="${k}"><span class="ti">${icon(ico||k)}${LOCKED.has(k)&&!can(k)?`<i class="lk">${icon('lock')}</i>`:''}</span><span class="tl">${label}</span>${sub?`<span class="tsub">${sub}</span>`:''}</button>`;
    $('#tools').innerHTML=[
      window.App&&App.admin&&tile('admin',L.adShort,'t-admin','','crown'),
-     tile('scan',L.tools.scan),tile('label',L.tools.label),
+     tile('scan',L.tools.scan),tile('label',L.tools.label),tile('photos',L.tools.photos),
      !isStaff()&&tile('xls',L.tools.xls),!isStaff()&&tile('team',L.tools.team)].filter(Boolean).join('')}
   $('#trendBtn').textContent=L.trendBtn;
   renderHist();
@@ -972,7 +984,8 @@ function renderHist(){const L=t();
     const s=(m.lines||[]).filter(l=>l.type==='sale').reduce((a,l)=>a+l.qty,0), i=(m.lines||[]).filter(l=>l.type==='in').reduce((a,l)=>a+l.qty,0);
     const when=new Date(m.at).toLocaleString(lang==='ko'?'ko-KR':'pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
     const names=(m.lines||[]).map(l=>l.code||l.name).slice(0,4).join(', ')+((m.lines||[]).length>4?'…':'');
-    return `<div class="hrow ${m.undone?'undone':''}"><div class="w"><b>${esc(L.hSum(s,i))}</b><span class="ref">${esc(when)} · ${esc(L.hSrc[m.source]||'')} · ${esc(names)}</span></div>${m.undone?`<span class="ref">${L.hUndone}</span>`:`<button class="btn soft sm" type="button" data-undo="${m.id}">${L.hUndo}</button>`}</div>`}).join('');
+    const np=(typeof PB!=='undefined'&&PB)?PB.idx.get(m.id)||0:0;
+    return `<div class="hrow ${m.undone?'undone':''}"><div class="w"><b>${esc(L.hSum(s,i))}</b><span class="ref">${esc(when)} · ${esc(L.hSrc[m.source]||'')} · ${esc(names)}</span></div>${np?`<button class="btn soft sm" type="button" data-pbmove="${esc(m.id)}" aria-label="${L.pbOpen}">📷 ${np}</button>`:''}${m.undone?`<span class="ref">${L.hUndone}</span>`:`<button class="btn soft sm" type="button" data-undo="${m.id}">${L.hUndo}</button>`}</div>`}).join('');
 }
 
 function openSheet(html){$('#sheetRoot').innerHTML=`<div class="sheet-wrap" id="sw"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;
@@ -1068,7 +1081,7 @@ function rulesForm(){const L=t();
   ${window.App&&App.wipeData&&!isStaff()?`<h3 class="sh">${L.wpTitle}</h3><p class="hint">${L.wpHint(items.length)}</p><button class="btn soft full" type="button" data-tool="xls">${L.wpXls}</button><button class="btn danger full" type="button" id="r-wipe">${L.wpBtn}</button>`:''}`);
   $('#r-legal').onclick=legalForm;
   {const b=$('#r-wipe');if(b)b.onclick=async()=>{if(!b.dataset.armed){b.dataset.armed='1';b.textContent=L.wpSure;setTimeout(()=>{if(b.isConnected&&!b.disabled){delete b.dataset.armed;b.textContent=L.wpBtn}},6000);return}
-    b.disabled=true;b.textContent=L.wpBusy;try{await App.wipeData();items=[];moves=[];debts=[];closeSheet();render();toast(L.wpDone)}catch(e){console.warn('wipe',e);b.disabled=false;delete b.dataset.armed;b.textContent=L.wpBtn;toast(L.wpErr)}}}
+    b.disabled=true;b.textContent=L.wpBusy;try{await App.wipeData();await PB.clear();items=[];moves=[];debts=[];closeSheet();render();toast(L.wpDone)}catch(e){console.warn('wipe',e);b.disabled=false;delete b.dataset.armed;b.textContent=L.wpBtn;toast(L.wpErr)}}}
   $('#r-biz').onchange=e=>{const b=BIZ[e.target.value];$('#r-unit').placeholder=b.unit[0];$('#r-unitpt').placeholder=b.unit[1];$('#r-kinds').placeholder=b.kinds.map(x=>lang==='pt'?x[2]:x[1]).join(', ')};
   $('#r-save').onclick=async()=>{const n=(id,d)=>{const x=+$(id).value;return Number.isFinite(x)&&x>=0?x:d};
     const szRaw=$('#r-sizes').value.trim(),noSizes=/^(없음|nenhum|-|0)$/i.test(szRaw),sizes=noSizes?[]:szRaw.split(/[,\n/]/).map(x=>x.trim().toUpperCase()).filter(Boolean).slice(0,20);
@@ -1094,7 +1107,7 @@ function rematch(l){const ms=codeMatches(l.code);
 }
 
 function inputForm(preset,more){const L=t();stopScan();
-  rc={photos:[],text:'',kind:'auto',source:null,note:'',lines:[newLine(preset),...(more||[]).map(x=>newLine(x))]};
+  rc={photos:[],keep:[],text:'',kind:'auto',source:null,note:'',lines:[newLine(preset),...(more||[]).map(x=>newLine(x))]};
   const imgOk=!ai||!!aiOpts.images;
   openSheet(`${head(L.inTitle)}
   <div class="field">${L.rcKind}<div class="seg" role="group" id="rc-kind">${[['auto',L.kAuto],['sale',L.kSale],['in',L.kIn]].map(([k,x])=>`<button type="button" data-k="${k}" aria-pressed="${rc.kind===k}">${x}</button>`).join('')}</div></div>
@@ -1237,7 +1250,7 @@ async function readReceipt(){const L=t(), err=$('#rc-err');err.hidden=true;stopM
       return line});
     rc.lines=rc.lines.filter(l=>!isBlank(l)).concat(got);
     rc.note=String(out?.note||'');rc.source=rc.photos.length?'photo':(rc.source||'text');
-    rc.photos.forEach(p=>URL.revokeObjectURL(p.url));rc.photos=[];$('#rc-thumbs').innerHTML='';$('#rc-text').value='';rc.text='';
+    rc.photos.forEach(p=>{URL.revokeObjectURL(p.url);if(rc.keep.length<8)rc.keep.push(p.blob)});rc.photos=[];$('#rc-thumbs').innerHTML='';$('#rc-text').value='';rc.text='';
     err.textContent=got.length?L.inReadDone(got.length):L.rvNone;err.hidden=false;err.className=got.length?'hint':'err';
     drawLines();
   }catch(e){const c=e&&e.code;err.className='err';
@@ -1337,6 +1350,7 @@ async function applyInput(){const L=t();
     const mvId=await addMove({at:now,date:today,source:rc.source||'manual',lines:logLines,undone:false,...(cust?{cust}:{})});
     if(later){try{await saveDebt({cust,phone:$('#d-ph').value.trim(),amt:dAmt,paid:0,due:$('#d-due').value||'',at:now,src:'sale',moveId:mvId||'',lines:logLines.filter(l=>l.type==='sale').map(l=>`${l.code||l.name}×${l.qty}`).join(', ').slice(0,200)})}catch(_){toast(L.tSaveErr)}}
     const s=logLines.filter(l=>l.type==='sale').reduce((a,l)=>a+l.qty,0),i=logLines.filter(l=>l.type==='in').reduce((a,l)=>a+l.qty,0);
+    if(rc.keep.length)PB.addAll(rc.keep,{move:mvId||'',at:now,sum:L.hSum(s,i),codes:logLines.map(l=>l.code||l.name).filter(Boolean).slice(0,6).join(', ')});
     rc.photos.forEach(p=>URL.revokeObjectURL(p.url));rc=null;closeSheet();if(logLines.some(x=>x.created)&&today.slice(0,7)!==month){month=today.slice(0,7);filter='all';render()}toast(L.tApplied(s,i));
   }catch(e){toast(L.tSaveErr);$('#rv-apply').disabled=false}
 }
@@ -1361,7 +1375,8 @@ document.addEventListener('click',e=>{const tr=e.target.closest('tr[data-edit]')
   if(b.dataset.qe){const it=items.find(i=>i.id===b.dataset.qe);if(it)quickEdit(it);return}
   if(b.dataset.sl){const it=items.find(i=>i.id===b.dataset.sl);if(it)slForm(it);return}
   if(b.dataset.wa){waShare([items.find(i=>i.id===b.dataset.wa)]);return}
-  if(b.dataset.tool){const tk=b.dataset.tool;if(tk==='admin')return adminForm();if(needPro(tk))return;({debt:debtBook,scan:scanForm,label:labelForm,xls:exportXls,team:teamForm})[tk]();return}
+  if(b.dataset.tool){const tk=b.dataset.tool;if(tk==='admin')return adminForm();if(tk==='photos')return photoBox();if(needPro(tk))return;({debt:debtBook,scan:scanForm,label:labelForm,xls:exportXls,team:teamForm})[tk]();return}
+  if(b.dataset.pbmove)return photoBox(b.dataset.pbmove);
   if(b.dataset.dcust){custView(b.dataset.dcust);return}
   if(b.dataset.reorder){shareText(reOrderText(items.filter(i=>i.month===month&&calc(i).cat==='re')));return}
   if(b.dataset.waall){const k=b.dataset.waall;waShare(items.filter(i=>i.month===month&&calc(i).cat===k).filter(i=>calc(i).stock>0||i.force));return}
@@ -1579,7 +1594,8 @@ const ICONS={debt:'<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2
  xls:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
  team:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
  crown:'<path d="m2 8 5 4 5-7 5 7 5-4-2 11H4z"/>',star:'<path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/>',
- lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ photos:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'};
 const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]||''}</svg>`;
 // --- plans: 14-day trial, then free or paid (set by the app owner in the admin screen) ---
 // plan.kind: 'pro' (paid) | 'trial' | 'free' ; in the preview / phone-only mode everything is open
@@ -1628,6 +1644,54 @@ function planOf(d,td){td=td||todayStr();if(!d)return {kind:'pro',days:0,until:''
   return {kind:'free',days:0,until:''}}
 
 
+// --- receipt photo box: photos read by AI stay only on this phone (IndexedDB) for 7/30/90 days, then delete themselves.
+// Nothing goes to the server. "Keep" removes the time limit for one photo.
+var PB={db:null,idx:new Map(),
+  days(){let d=30;try{d=+localStorage.getItem('jaego-pb-days')||30}catch(_){}return [7,30,90].includes(d)?d:30},
+  setDays(d){try{localStorage.setItem('jaego-pb-days',String(d))}catch(_){}},
+  open(){if(this.db)return Promise.resolve(this.db);
+    return new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('noidb'));const r=indexedDB.open('jaego-photos',1);
+      r.onupgradeneeded=()=>{const st=r.result.createObjectStore('p',{keyPath:'id',autoIncrement:true});st.createIndex('move','move')};
+      r.onsuccess=()=>{this.db=r.result;res(this.db)};r.onerror=()=>rej(r.error)})},
+  tx(mode,fn){return this.open().then(d=>new Promise((res,rej)=>{const x=d.transaction('p',mode),st=x.objectStore('p');let out;
+    Promise.resolve(fn(st)).then(v=>{out=v});x.oncomplete=()=>res(out);x.onerror=()=>rej(x.error);x.onabort=()=>rej(x.error)}))},
+  all(){return this.tx('readonly',st=>new Promise(r=>{const q=st.getAll();q.onsuccess=()=>r(q.result||[])}))},
+  left(p){if(p.keep)return Infinity;const end=new Date(p.at).getTime()+this.days()*864e5;return Math.ceil((end-Date.now())/864e5)},
+  async addAll(blobs,meta){try{await this.tx('readwrite',st=>{blobs.forEach(b=>st.add({...meta,blob:b,keep:false}))});await this.refresh()}catch(e){console.warn('pb add',e);toast(t().pbErr)}},
+  async purge(){try{const old=(await this.all()).filter(p=>this.left(p)<=0&&!p.keep);if(old.length)await this.tx('readwrite',st=>{old.forEach(p=>st.delete(p.id))});return old.length}catch(_){return 0}},
+  async refresh(){try{const ps=await this.all();this.idx=new Map();ps.forEach(p=>{if(p.move)this.idx.set(p.move,(this.idx.get(p.move)||0)+1)})}catch(_){this.idx=new Map()}if(typeof renderHist==='function'&&$('#hist'))renderHist()},
+  async patch(id,ch){await this.tx('readwrite',st=>new Promise(r=>{const q=st.get(id);q.onsuccess=()=>{if(q.result)st.put({...q.result,...ch});r()}}))},
+  async del(id){await this.tx('readwrite',st=>{st.delete(id)});await this.refresh()},
+  async clear(){try{await this.tx('readwrite',st=>{st.clear()});await this.refresh()}catch(_){}}
+};
+PB.purge().then(()=>PB.refresh());
+setInterval(()=>PB.purge().then(n=>{if(n)PB.refresh()}),36e5);
+let pbUrls=[];
+async function photoBox(onlyMove){const L=t();
+  let ps=[];try{await PB.purge();ps=await PB.all()}catch(e){openSheet(`${head(L.pbTitle)}<p class="hint">${L.pbOff}</p>`);return}
+  pbUrls.forEach(u=>URL.revokeObjectURL(u));pbUrls=[];
+  if(onlyMove)ps=ps.filter(p=>p.move===onlyMove);
+  ps.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  const d=PB.days(), fmt=x=>new Date(x).toLocaleString(lang==='ko'?'ko-KR':'pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  const card=p=>{const u=URL.createObjectURL(p.blob);pbUrls.push(u);const n=PB.left(p);
+    return `<div class="pbc" data-pb="${p.id}"><button type="button" class="pbimg" data-pbview="${p.id}"><img src="${u}" alt=""></button>
+      <div class="pbw"><b>${esc(p.sum||'')}</b><span class="ref">${esc(fmt(p.at))}${p.codes?' · '+esc(p.codes):''}</span>
+      <span class="ref ${p.keep?'':n<=3?'negt':''}">${p.keep?'📌 '+L.pbKept:'⏳ '+L.pbLeft(n)}</span>
+      <div class="pbb"><button type="button" class="btn soft sm" data-pbkeep="${p.id}">${p.keep?L.pbUnkeep:L.pbKeep}</button><button type="button" class="btn soft sm" data-pbdel="${p.id}">${L.pbDel}</button></div></div></div>`};
+  openSheet(`${head(L.pbTitle)}
+   <p class="hint">${L.pbLead(d)}</p>
+   ${onlyMove?'':`<div class="field">${L.pbPeriod}<div class="seg" role="group" id="pb-days">${[7,30,90].map(n=>`<button type="button" data-d="${n}" aria-pressed="${n===d}">${L.pbDaysOpt(n)}</button>`).join('')}</div></div>`}
+   <div id="pb-list" style="display:flex;flex-direction:column;gap:10px">${ps.length?ps.map(card).join(''):`<div class="empty">${L.pbEmpty}</div>`}</div>
+   ${onlyMove?'':`<p class="hint">🔒 ${L.pbLocal}</p><p class="hint">🖼️ ${L.pbGal}</p><p class="hint">🧾 ${L.pbTax}</p>`}`);
+  const dz=$('#pb-days');if(dz)dz.onclick=async e=>{const b=e.target.closest('[data-d]');if(!b)return;PB.setDays(+b.dataset.d);await PB.purge();await PB.refresh();toast(L.pbPeriodSaved);photoBox()};
+  $('#pb-list').onclick=async e=>{
+    const v=e.target.closest('[data-pbview]');if(v){const p=ps.find(x=>x.id===+v.dataset.pbview);if(!p)return;const u=URL.createObjectURL(p.blob);pbUrls.push(u);
+      openSheet(`${head(L.pbTitle)}<img src="${u}" alt="" style="width:100%;border-radius:12px"><button type="button" class="btn soft full" id="pb-back">← ${L.pbTitle}</button>`);$('#pb-back').onclick=()=>photoBox(onlyMove);return}
+    const k=e.target.closest('[data-pbkeep]');if(k){const id=+k.dataset.pbkeep,p=ps.find(x=>x.id===id);if(!p)return;
+      await PB.patch(id,p.keep?{keep:false,at:new Date().toISOString()}:{keep:true});photoBox(onlyMove);return}
+    const x=e.target.closest('[data-pbdel]');if(x){if(!x.dataset.armed){x.dataset.armed='1';x.textContent=L.pbDelQ;setTimeout(()=>{if(x.isConnected){delete x.dataset.armed;x.textContent=L.pbDel}},5000);return}
+      await PB.del(+x.dataset.pbdel);photoBox(onlyMove)}};
+}
 // --- before the first photo goes to Google's AI, say so once (privacy)
 const aiOk=()=>{try{return localStorage.getItem('jaego-ai-ok')==='1'}catch(_){return !!window.__aiOk}};
 function aiNotice(go){const L=t();const ov=document.createElement('div');ov.className='aiov';
